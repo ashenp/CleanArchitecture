@@ -20,7 +20,7 @@ jobs:
         database: [sqlite, sqlserver, postgresql]
 
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
       name: Checkout code
 
     - name: Install .NET
@@ -37,7 +37,7 @@ jobs:
           src/Web/ClientApp-React/package-lock.json
 
     - name: Cache NuGet packages
-      uses: actions/cache@v5
+      uses: actions/cache@v6
       with:
         path: ~/.nuget/packages
         key: ${{ runner.os }}-nuget-${{ matrix.client-framework }}-${{ matrix.database }}-${{ hashFiles('**/Directory.Packages.props', '**/*.csproj') }}
